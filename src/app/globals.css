@@ -1,26 +1,173 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Warm artistic palette — canvas, terracotta, wine, gold */
+  --canvas: #faf6f0;
+  --canvas-deep: #f0e8dc;
+  --ink: #2a1810;
+  --ink-muted: #6b5344;
+  --terracotta: #c45c3e;
+  --terracotta-deep: #a34830;
+  --burgundy: #6b2d3c;
+  --burgundy-deep: #4a1f2a;
+  --wine: #8b3a4a;
+  --gold: #c4a35a;
+  --gold-soft: #e8d5a3;
+  --cream: #fffdf9;
+  --border-warm: #e5d5c5;
+  --shadow-warm: 0 18px 50px -20px rgb(74 31 42 / 0.28);
+  --shadow-soft: 0 8px 30px -12px rgb(42 24 16 / 0.12);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--canvas);
+  --color-canvas-deep: var(--canvas-deep);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-deep: var(--terracotta-deep);
+  --color-burgundy: var(--burgundy);
+  --color-burgundy-deep: var(--burgundy-deep);
+  --color-wine: var(--wine);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-cream: var(--cream);
+  --color-border-warm: var(--border-warm);
+  --font-serif: var(--font-playfair);
+  --font-sans: var(--font-dm-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--terracotta) 35%, transparent);
+  color: var(--ink);
+}
+
+/* Organic ambient wash behind sections */
+.ambient-wash {
+  background:
+    radial-gradient(
+      ellipse 70% 45% at 8% 5%,
+      color-mix(in srgb, var(--gold-soft) 50%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 55% 40% at 92% 15%,
+      color-mix(in srgb, var(--terracotta) 16%, transparent),
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse 40% 35% at 70% 90%,
+      color-mix(in srgb, var(--wine) 10%, transparent),
+      transparent 45%
+    ),
+    var(--canvas);
+}
+
+.hero-overlay {
+  background:
+    linear-gradient(
+      105deg,
+      rgb(42 24 16 / 0.78) 0%,
+      rgb(74 31 42 / 0.55) 45%,
+      rgb(42 24 16 / 0.35) 100%
+    );
+}
+
+/* Soft acrylic color wash over hero imagery */
+.paint-wash {
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      rgb(196 92 62 / 0.28),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 12% 75%,
+      rgb(196 163 90 / 0.22),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 70% 85%,
+      rgb(139 58 74 / 0.2),
+      transparent 40%
+    );
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+/* Organic acrylic “blobs” for tote-studio panels */
+.paint-blob {
+  position: absolute;
+  border-radius: 60% 40% 55% 45% / 45% 55% 40% 60%;
+  filter: blur(2px);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.paint-blob--a {
+  width: 9rem;
+  height: 7rem;
+  top: -1.5rem;
+  right: -1.5rem;
+  background: var(--terracotta);
+  animation: blob-drift 12s ease-in-out infinite alternate;
+}
+
+.paint-blob--b {
+  width: 6.5rem;
+  height: 5.5rem;
+  bottom: 1rem;
+  left: -1.25rem;
+  background: var(--gold);
+  opacity: 0.28;
+  animation: blob-drift 14s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes blob-drift {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate(8px, -10px) rotate(8deg);
+  }
+}
+
+/* Subtle cotton-canvas grain on page background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.section-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--border-warm),
+    transparent
+  );
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
 }
