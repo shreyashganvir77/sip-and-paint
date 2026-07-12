@@ -82,11 +82,11 @@ export default function Hero() {
               {BRAND.name}
             </p>
             <h1 className="font-serif text-4xl leading-[1.1] text-ink sm:text-5xl md:text-6xl lg:text-7xl">
-              Sip, Paint Canvas & Tote
+              Sip, Paint Your Canvas
             </h1>
             <p className="mt-5 max-w-md text-base leading-relaxed text-ink-muted sm:text-lg">
-              An evening of acrylics — a small canvas you&apos;ll take home and a
-              cotton tote to keep painting on — with good pours and warm company.
+              An evening of acrylics on a canvas you&apos;ll take home — with
+              good pours and warm company. No experience required.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <button

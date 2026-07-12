@@ -31,7 +31,7 @@ export default function FutureEvents() {
             More workshop nights
           </h2>
           <p className="mt-4 text-ink-muted">
-            New acrylic themes on canvas and tote — leave your email and
+            New acrylic themes on canvas — leave your email and
             we&apos;ll save you a seat when booking opens.
           </p>
         </div>

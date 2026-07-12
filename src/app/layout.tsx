@@ -15,13 +15,13 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Mitt Workshop · Sip & Paint · Canvas + Tote",
+  title: "Mitt Workshop · Sip & Paint · Acrylic Canvas",
   description:
-    "Sip and paint with acrylics on stretched canvas and a cotton tote you keep — guided evenings with wine, grazing boards, and warm company.",
+    "Sip and paint with acrylics on stretched canvas — guided evenings with wine, grazing boards, and warm company.",
   openGraph: {
-    title: "Mitt Workshop · Sip & Paint · Canvas + Tote",
+    title: "Mitt Workshop · Sip & Paint · Acrylic Canvas",
     description:
-      "Guided acrylic nights on canvas and tote bags, with wine and grazing boards.",
+      "Guided acrylic canvas nights with wine and grazing boards.",
     type: "website",
   },
 };

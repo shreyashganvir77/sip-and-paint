@@ -96,7 +96,7 @@ export default function RegisterForm() {
             Reserve your seat
           </h2>
           <p className="mx-auto mt-4 max-w-md text-cream/75">
-            Claim your canvas and tote in under a minute. We&apos;ll email
+            Claim your canvas in under a minute. We&apos;ll email
             confirmation and studio directions.
           </p>
         </div>
@@ -123,7 +123,7 @@ export default function RegisterForm() {
                   You&apos;re on the list
                 </h3>
                 <p className="mt-3 max-w-sm text-ink-muted">
-                  We&apos;ve reserved your canvas and tote for{" "}
+                  We&apos;ve reserved your canvas for{" "}
                   <span className="font-medium text-ink">
                     {FEATURED_EVENT.title}
                   </span>

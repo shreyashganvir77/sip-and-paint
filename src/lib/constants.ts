@@ -1,11 +1,11 @@
 export const BRAND = {
   name: "Mitt Workshop",
-  tagline: "Sip & paint — acrylic on canvas and tote bags",
+  tagline: "Sip & paint — acrylic on canvas",
 } as const;
 
 export const FEATURED_EVENT = {
   id: "sip-paint-july-2026",
-  title: "Sip & Paint · Canvas + Tote Night",
+  title: "Sip & Paint · Acrylic Canvas Night",
   date: "Saturday, July 26, 2026",
   time: "6:00 PM – 9:00 PM",
   venue: "The Canvas Loft, Bandra West",
@@ -14,10 +14,9 @@ export const FEATURED_EVENT = {
   currency: "INR",
   capacity: 24,
   spotsLeft: 8,
-  announcement: "Next workshop · July 26 · Canvas or tote · 8 seats left",
+  announcement: "Next workshop · July 26 · Only 8 seats left",
   included: [
     { label: "Stretched canvas & easel setup", icon: "canvas" as const },
-    { label: "Blank cotton tote bag to keep", icon: "tote" as const },
     { label: "Premium acrylic paints & brushes", icon: "paint" as const },
     { label: "Wine or artisan mocktails", icon: "wine" as const },
     { label: "Seasonal grazing boards", icon: "food" as const },
@@ -34,8 +33,8 @@ export const FUTURE_EVENTS = [
     venue: "Greenhouse Studio, Pune",
     price: 2299,
     image:
-      "https://images.unsplash.com/photo-1771585655058-1772ec95b84b?w=800&q=80",
-    theme: "Botanicals on canvas & tote",
+      "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800&q=80",
+    theme: "Botanical acrylics on canvas",
   },
   {
     id: "abstract-sep",
@@ -49,21 +48,20 @@ export const FUTURE_EVENTS = [
     theme: "Bold brushwork on canvas",
   },
   {
-    id: "colorblock-oct",
-    title: "Color Block Carry & Create",
+    id: "landscape-oct",
+    title: "Golden Hour Landscapes",
     date: "October 11, 2026",
     time: "4:00 PM",
     venue: "Riverbend Barn, Lonavala",
     price: 2899,
     image:
-      "https://images.unsplash.com/photo-1780480999314-b82a1f2f9de6?w=800&q=80",
-    theme: "Playful acrylics on tote",
+      "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=800&q=80",
+    theme: "Warm landscape acrylics",
   },
 ] as const;
 
 /**
  * Placeholder gallery images — replace with DB-mapped workshop photos later.
- * Mix of canvas acrylics and painted totes.
  */
 export const GALLERY_PLACEHOLDERS = [
   {
@@ -74,32 +72,32 @@ export const GALLERY_PLACEHOLDERS = [
   },
   {
     id: "g2",
-    src: "https://images.unsplash.com/photo-1771585655058-1772ec95b84b?w=900&q=80",
-    alt: "Cream canvas tote with floral design",
+    src: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=900&q=80",
+    alt: "Acrylic paint brushes and palette",
     span: "wide" as const,
   },
   {
     id: "g3",
-    src: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=900&q=80",
-    alt: "Acrylic paint brushes and palette",
+    src: "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=900&q=80",
+    alt: "Finished acrylic painting on canvas",
     span: "square" as const,
   },
   {
     id: "g4",
-    src: "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=900&q=80",
-    alt: "Finished acrylic painting on canvas",
+    src: "https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=900&q=80",
+    alt: "Acrylic paint splatters on a studio table",
     span: "tall" as const,
   },
   {
     id: "g5",
-    src: "https://images.unsplash.com/photo-1766507337866-947c89b5d7ab?w=900&q=80",
-    alt: "Person carrying a hand-painted graphic tote bag",
+    src: "https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=900&q=80",
+    alt: "Hands mixing warm acrylic paint colors",
     span: "square" as const,
   },
   {
     id: "g6",
-    src: "https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=900&q=80",
-    alt: "Hands mixing warm acrylic paint colors",
+    src: "https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=900&q=80",
+    alt: "Close-up of expressive acrylic brushwork",
     span: "wide" as const,
   },
 ] as const;

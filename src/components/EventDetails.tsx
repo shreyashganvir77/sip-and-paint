@@ -7,7 +7,6 @@ import {
   MapPin,
   IndianRupee,
   Frame,
-  ShoppingBag,
   Palette,
   Wine,
   UtensilsCrossed,
@@ -22,7 +21,6 @@ const ICON_MAP: Record<
   LucideIcon
 > = {
   canvas: Frame,
-  tote: ShoppingBag,
   paint: Palette,
   wine: Wine,
   food: UtensilsCrossed,
@@ -77,8 +75,8 @@ export default function EventDetails() {
             {FEATURED_EVENT.title}
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-ink-muted">
-            Paint acrylics on a stretched canvas and a blank cotton tote — we
-            bring the surfaces, brushes, and pours. You bring the color.
+            Paint acrylics on a stretched canvas — we bring the surface,
+            brushes, and pours. You bring the color.
           </p>
         </motion.div>
 
