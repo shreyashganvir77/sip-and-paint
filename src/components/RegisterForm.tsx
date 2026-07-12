@@ -93,11 +93,11 @@ export default function RegisterForm() {
             id="register-heading"
             className="mt-3 font-serif text-3xl text-cream sm:text-4xl md:text-5xl"
           >
-            Reserve your tote
+            Reserve your seat
           </h2>
           <p className="mx-auto mt-4 max-w-md text-cream/75">
-            Claim your blank bag in under a minute. We&apos;ll email confirmation
-            and studio directions.
+            Claim your canvas and tote in under a minute. We&apos;ll email
+            confirmation and studio directions.
           </p>
         </div>
 
@@ -120,10 +120,10 @@ export default function RegisterForm() {
                   aria-hidden
                 />
                 <h3 className="mt-5 font-serif text-2xl text-ink sm:text-3xl">
-                  Your tote is reserved
+                  You&apos;re on the list
                 </h3>
                 <p className="mt-3 max-w-sm text-ink-muted">
-                  We&apos;ve held a blank bag for{" "}
+                  We&apos;ve reserved your canvas and tote for{" "}
                   <span className="font-medium text-ink">
                     {FEATURED_EVENT.title}
                   </span>
@@ -298,7 +298,7 @@ export default function RegisterForm() {
                   {isSubmitting ? (
                     <>
                       <Loader2 className="size-4 animate-spin" aria-hidden />
-                      Holding your tote…
+                      Securing your seat…
                     </>
                   ) : (
                     "Complete registration"

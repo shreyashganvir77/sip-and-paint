@@ -83,6 +83,115 @@ body {
     );
 }
 
+/* Soft vignette for the staged mini-canvas hero (keeps text readable) */
+.hero-overlay-soft {
+  background:
+    linear-gradient(
+      100deg,
+      rgb(250 246 240 / 0.92) 0%,
+      rgb(250 246 240 / 0.72) 38%,
+      rgb(250 246 240 / 0.15) 68%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to top,
+      rgb(26 15 10 / 0.45) 0%,
+      transparent 32%
+    );
+  pointer-events: none;
+}
+
+.hero-window-shade {
+  background: repeating-linear-gradient(
+    105deg,
+    transparent 0,
+    transparent 48px,
+    rgb(42 24 16 / 0.035) 48px,
+    rgb(42 24 16 / 0.035) 72px
+  );
+  pointer-events: none;
+}
+
+/* Mini tabletop easel + canvas — staged like the reference photo */
+.mini-easel {
+  position: relative;
+  width: min(220px, 42vw);
+  height: min(320px, 58vw);
+  filter: drop-shadow(0 22px 40px rgb(42 24 16 / 0.35));
+}
+
+.mini-easel__canvas {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 0;
+  width: 78%;
+  height: 68%;
+  transform: translateX(-50%);
+  border: 3px solid #f7f2ea;
+  border-radius: 2px;
+  background: #f7f2ea;
+  box-shadow:
+    inset 0 0 0 1px rgb(42 24 16 / 0.08),
+    0 4px 16px rgb(42 24 16 / 0.18);
+  overflow: hidden;
+}
+
+.mini-easel__shelf {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 66%;
+  width: 88%;
+  height: 10px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: linear-gradient(180deg, #c4a07a, #8b6346 55%, #6b4a32);
+  box-shadow: 0 3px 8px rgb(42 24 16 / 0.25);
+}
+
+.mini-easel__leg {
+  position: absolute;
+  background: linear-gradient(90deg, #a07850, #7a5638 40%, #5c3d2e);
+  border-radius: 2px;
+}
+
+.mini-easel__leg--back {
+  left: 50%;
+  top: 8%;
+  width: 8px;
+  height: 88%;
+  transform: translateX(-50%) rotate(8deg);
+  transform-origin: top center;
+  opacity: 0.85;
+  z-index: 1;
+}
+
+.mini-easel__leg--left {
+  left: 18%;
+  top: 62%;
+  width: 9px;
+  height: 38%;
+  transform: rotate(14deg);
+  z-index: 1;
+}
+
+.mini-easel__leg--right {
+  right: 18%;
+  top: 62%;
+  width: 9px;
+  height: 38%;
+  transform: rotate(-14deg);
+  z-index: 1;
+}
+
+@media (min-width: 1024px) {
+  .mini-easel {
+    width: 280px;
+    height: 400px;
+  }
+}
+
 /* Soft acrylic color wash over hero imagery */
 .paint-wash {
   background:

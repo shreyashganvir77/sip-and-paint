@@ -28,11 +28,11 @@ export default function Gallery() {
             id="gallery-heading"
             className="mt-3 font-serif text-3xl text-ink sm:text-4xl md:text-5xl"
           >
-            Painted totes & acrylic moments
+            Canvas, totes & acrylic moments
           </h2>
           <p className="mt-4 text-ink-muted">
-            Brushstrokes on cotton, paint-stained tables, and bags walking out
-            the door still drying.
+            Brushstrokes on stretched canvas and cotton bags — paint-stained
+            tables and pieces walking out still drying.
           </p>
         </div>
 

@@ -6,6 +6,7 @@ import {
   Clock,
   MapPin,
   IndianRupee,
+  Frame,
   ShoppingBag,
   Palette,
   Wine,
@@ -20,6 +21,7 @@ const ICON_MAP: Record<
   (typeof FEATURED_EVENT.included)[number]["icon"],
   LucideIcon
 > = {
+  canvas: Frame,
   tote: ShoppingBag,
   paint: Palette,
   wine: Wine,
@@ -75,8 +77,8 @@ export default function EventDetails() {
             {FEATURED_EVENT.title}
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-ink-muted">
-            Paint a blank cotton tote with fabric acrylics — we bring the bag,
-            brushes, and pours. You bring the color.
+            Paint acrylics on a stretched canvas and a blank cotton tote — we
+            bring the surfaces, brushes, and pours. You bring the color.
           </p>
         </motion.div>
 
@@ -92,10 +94,10 @@ export default function EventDetails() {
               <div className="paint-blob paint-blob--a" aria-hidden />
               <div className="paint-blob paint-blob--b" aria-hidden />
               <p className="relative text-sm uppercase tracking-[0.18em] text-gold-soft">
-                Next tote night
+                Next session
               </p>
               <p className="relative mt-4 font-serif text-3xl leading-snug">
-                {FEATURED_EVENT.spotsLeft} bags
+                {FEATURED_EVENT.spotsLeft} seats
                 <span className="block text-xl text-cream/75">
                   remaining of {FEATURED_EVENT.capacity}
                 </span>
@@ -105,7 +107,7 @@ export default function EventDetails() {
                 onClick={() => scrollToId("register")}
                 className="relative mt-8 inline-flex w-full items-center justify-center rounded-sm bg-terracotta px-5 py-3 text-sm font-medium text-cream transition hover:bg-terracotta-deep sm:w-auto"
               >
-                Book your bag
+                Book now
               </button>
             </div>
 

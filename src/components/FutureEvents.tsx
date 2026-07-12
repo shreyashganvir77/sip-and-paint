@@ -28,11 +28,11 @@ export default function FutureEvents() {
             id="upcoming-heading"
             className="mt-3 font-serif text-3xl text-ink sm:text-4xl md:text-5xl"
           >
-            More tote nights
+            More workshop nights
           </h2>
           <p className="mt-4 text-ink-muted">
-            New acrylic themes on blank cotton bags — leave your email and
-            we&apos;ll hold a tote when booking opens.
+            New acrylic themes on canvas and tote — leave your email and
+            we&apos;ll save you a seat when booking opens.
           </p>
         </div>
 
