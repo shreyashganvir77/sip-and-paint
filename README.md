@@ -1,4 +1,4 @@
-# Mitt Workshop · Sip & Paint
+# mitt paint party · Sip & Paint
 
 A conversion-focused landing page for Sip & Paint workshop registrations.
 

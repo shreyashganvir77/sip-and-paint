@@ -1,44 +1,39 @@
 import { BRAND } from "@/lib/constants";
 
 export default function Footer() {
-  const year = new Date().getFullYear();
-
   return (
-    <footer className="border-t border-border-warm bg-burgundy-deep px-6 py-12 text-cream">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="font-serif text-2xl text-gold-soft">{BRAND.name}</p>
-          <p className="mt-2 max-w-sm text-sm text-cream/70">{BRAND.tagline}</p>
+    <footer className="bg-[#2E2E2E] py-16 text-white">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 px-6 lg:flex-row">
+        <div className="text-center lg:text-left">
+          <h3 className="font-serif text-2xl">{BRAND.name}</h3>
+          <p className="mt-3 text-white/70">Paint • Sip • Make Memories</p>
         </div>
-        <nav aria-label="Footer">
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-cream/80">
-            <li>
-              <a href="#details" className="transition hover:text-gold-soft">
-                Event details
-              </a>
-            </li>
-            <li>
-              <a href="#register" className="transition hover:text-gold-soft">
-                Register
-              </a>
-            </li>
-            <li>
-              <a href="#upcoming" className="transition hover:text-gold-soft">
-                Upcoming
-              </a>
-            </li>
-            <li>
-              <a href="#gallery" className="transition hover:text-gold-soft">
-                Gallery
-              </a>
-            </li>
-          </ul>
-        </nav>
+
+        <div className="flex flex-wrap items-center justify-center gap-8 text-sm text-white/80">
+          <a
+            href={`https://instagram.com/${BRAND.instagram.replace("@", "")}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition hover:text-white"
+          >
+            Instagram
+          </a>
+          <a
+            href={BRAND.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition hover:text-white"
+          >
+            WhatsApp
+          </a>
+          <a
+            href={`mailto:${BRAND.email}`}
+            className="transition hover:text-white"
+          >
+            Contact
+          </a>
+        </div>
       </div>
-      <div className="section-rule mx-auto mt-10 max-w-6xl opacity-40" />
-      <p className="mx-auto mt-6 max-w-6xl text-xs text-cream/50">
-        © {year} {BRAND.name}. All rights reserved.
-      </p>
     </footer>
   );
 }

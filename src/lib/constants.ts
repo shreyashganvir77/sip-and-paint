@@ -1,112 +1,122 @@
 export const BRAND = {
-  name: "Mitt Workshop",
-  tagline: "Sip & paint — acrylic on canvas",
+  name: "Mitts Paint Party",
+  shortName: "MITTS",
+  subtitle: "PAINT PARTY",
+  tagline: "Paint. Sip. Make Memories.",
+  whatsapp: "https://wa.me/919999999999",
+  instagram: "@mittspaintparty",
+  email: "hello@mittspaintparty.com",
+  phone: "+91 99999 99999",
+  city: "Nagpur",
+  bookingForm: "https://forms.gle/xxxxxxxx",
 } as const;
 
 export const FEATURED_EVENT = {
-  id: "sip-paint-july-2026",
-  title: "Sip & Paint · Acrylic Canvas Night",
-  date: "Saturday, July 26, 2026",
-  time: "6:00 PM – 9:00 PM",
-  venue: "The Canvas Loft, Bandra West",
-  address: "14 Hill Road, Mumbai",
-  pricePerGuest: 2499,
+  id: "paint-party-aug-2026",
+  title: "Paint Party",
+  date: "8 August 2026",
+  time: "4:00 PM – 6:00 PM",
+  venue: "Nagpur (Venue announced after booking)",
+  address: "Studio details shared after booking",
+  pricePerGuest: 1499,
   currency: "INR",
-  capacity: 24,
-  spotsLeft: 8,
-  announcement: "Next workshop · July 26 · Only 8 seats left",
+  capacity: 12,
+  spotsLeft: 12,
+  announcement: "Upcoming workshop · 8 August · Only 12 seats",
   included: [
-    { label: "Stretched canvas & easel setup", icon: "canvas" as const },
-    { label: "Premium acrylic paints & brushes", icon: "paint" as const },
-    { label: "Wine or artisan mocktails", icon: "wine" as const },
-    { label: "Seasonal grazing boards", icon: "food" as const },
-    { label: "Guided instruction for all levels", icon: "guide" as const },
+    {
+      label: "Art Materials",
+      description: "Canvas, acrylics & brushes ready at your seat",
+      icon: "canvas" as const,
+    },
+    {
+      label: "Cafe Treat",
+      description: "Coffee or a little sip while you paint",
+      icon: "cafe" as const,
+    },
+    {
+      label: "Return Gift",
+      description: "A small keepsake to take home",
+      icon: "gift" as const,
+    },
+    {
+      label: "Polaroid Memory",
+      description: "A snapshot of your creative evening",
+      icon: "polaroid" as const,
+    },
+    {
+      label: "Fun Games",
+      description: "Icebreakers between brushstrokes",
+      icon: "games" as const,
+    },
   ],
 } as const;
 
-export const FUTURE_EVENTS = [
+export const HERO_IMAGE = {
+  src: "/hero/hero-cozy.png",
+  alt: "Amateur sunset canvas on an easel with iced coffee, paints, candle, and cozy cafe vibes",
+} as const;
+
+export const HERO_AVATARS = [
+  { src: "/gallery/guest-1.png" },
+  { src: "/gallery/guest-2.png" },
+  { src: "/gallery/guest-5.png" },
+] as const;
+
+export const WORKSHOP_POLAROID = "/gallery/workshop-polaroid.png";
+
+export const TESTIMONIALS = [
   {
-    id: "florals-aug",
-    title: "Wildflower Studio Night",
-    date: "August 16, 2026",
-    time: "5:30 PM",
-    venue: "Greenhouse Studio, Pune",
-    price: 2299,
-    image:
-      "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800&q=80",
-    theme: "Botanical acrylics on canvas",
+    id: "t1",
+    quote:
+      "I came nervous and left glowing. The room felt like a warm living room with better music.",
+    name: "Ananya M.",
+    detail: "First-timer · Nagpur",
   },
   {
-    id: "abstract-sep",
-    title: "Abstract Acrylic Evening",
-    date: "September 13, 2026",
-    time: "7:00 PM",
-    venue: "Atelier House, Mumbai",
-    price: 2699,
-    image:
-      "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=800&q=80",
-    theme: "Bold brushwork on canvas",
+    id: "t2",
+    quote:
+      "Perfect date night. Coffee, brushes, and zero pressure to be an artist.",
+    name: "Rohan & Kiara",
+    detail: "Couple night",
   },
   {
-    id: "landscape-oct",
-    title: "Golden Hour Landscapes",
-    date: "October 11, 2026",
-    time: "4:00 PM",
-    venue: "Riverbend Barn, Lonavala",
-    price: 2899,
-    image:
-      "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=800&q=80",
-    theme: "Warm landscape acrylics",
+    id: "t3",
+    quote:
+      "My painting still hangs in my flat. Best three hours I’ve spent this year.",
+    name: "Sneha P.",
+    detail: "Happy creator",
   },
 ] as const;
 
-/**
- * Placeholder gallery images — replace with DB-mapped workshop photos later.
- */
-export const GALLERY_PLACEHOLDERS = [
+export const FAQ_ITEMS = [
   {
-    id: "g1",
-    src: "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=900&q=80",
-    alt: "Artist painting acrylics on canvas at an easel",
-    span: "tall" as const,
+    q: "Do I need painting experience?",
+    a: "Not at all. We guide every step — from first stroke to finishing touches.",
   },
   {
-    id: "g2",
-    src: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=900&q=80",
-    alt: "Acrylic paint brushes and palette",
-    span: "wide" as const,
+    q: "What’s included in the pass?",
+    a: "Canvas, paints, brushes, a cafe treat, a polaroid memory, and a little return gift.",
   },
   {
-    id: "g3",
-    src: "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=900&q=80",
-    alt: "Finished acrylic painting on canvas",
-    span: "square" as const,
+    q: "Can I come alone?",
+    a: "Yes. Many guests come solo and leave with new friends.",
   },
   {
-    id: "g4",
-    src: "https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=900&q=80",
-    alt: "Acrylic paint splatters on a studio table",
-    span: "tall" as const,
+    q: "Where is the studio?",
+    a: "We’re in Nagpur. Exact address and directions go out after you reserve your seat.",
   },
   {
-    id: "g5",
-    src: "https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=900&q=80",
-    alt: "Hands mixing warm acrylic paint colors",
-    span: "square" as const,
-  },
-  {
-    id: "g6",
-    src: "https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=900&q=80",
-    alt: "Close-up of expressive acrylic brushwork",
-    span: "wide" as const,
+    q: "What should I wear?",
+    a: "Something comfortable you don’t mind getting a tiny speck of paint on. Aprons are provided.",
   },
 ] as const;
 
 export const DRINK_PREFERENCES = [
-  { value: "red-wine", label: "Red wine" },
-  { value: "white-wine", label: "White wine" },
+  { value: "coffee", label: "Coffee" },
   { value: "mocktail", label: "Artisan mocktail" },
   { value: "sparkling", label: "Sparkling water" },
+  { value: "tea", label: "Chai / tea" },
 ] as const;
 
 export const DIETARY_OPTIONS = [

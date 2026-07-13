@@ -1,282 +1,80 @@
 @import "tailwindcss";
-
-:root {
-  /* Warm artistic palette — canvas, terracotta, wine, gold */
-  --canvas: #faf6f0;
-  --canvas-deep: #f0e8dc;
-  --ink: #2a1810;
-  --ink-muted: #6b5344;
-  --terracotta: #c45c3e;
-  --terracotta-deep: #a34830;
-  --burgundy: #6b2d3c;
-  --burgundy-deep: #4a1f2a;
-  --wine: #8b3a4a;
-  --gold: #c4a35a;
-  --gold-soft: #e8d5a3;
-  --cream: #fffdf9;
-  --border-warm: #e5d5c5;
-  --shadow-warm: 0 18px 50px -20px rgb(74 31 42 / 0.28);
-  --shadow-soft: 0 8px 30px -12px rgb(42 24 16 / 0.12);
-}
+@import "lenis/dist/lenis.css";
 
 @theme inline {
-  --color-canvas: var(--canvas);
-  --color-canvas-deep: var(--canvas-deep);
-  --color-ink: var(--ink);
-  --color-ink-muted: var(--ink-muted);
-  --color-terracotta: var(--terracotta);
-  --color-terracotta-deep: var(--terracotta-deep);
-  --color-burgundy: var(--burgundy);
-  --color-burgundy-deep: var(--burgundy-deep);
-  --color-wine: var(--wine);
-  --color-gold: var(--gold);
-  --color-gold-soft: var(--gold-soft);
-  --color-cream: var(--cream);
-  --color-border-warm: var(--border-warm);
-  --font-serif: var(--font-playfair);
-  --font-sans: var(--font-dm-sans);
+  --color-cream: #fff8f4;
+  --color-cream-deep: #f7ebe4;
+  --color-paper: #fff8f4;
+  --color-paper-deep: #f7ebe4;
+  --color-ink: #2e2e2e;
+  --color-ink-muted: #6b6460;
+  --color-pink: #e98e9e;
+  --color-pink-deep: #d9788a;
+  --color-dusty: #e98e9e;
+  --color-rose: #f0b4be;
+  --color-brown: #2e2e2e;
+  --color-brown-deep: #1c1c1c;
+  --color-tape: #e8d9cc;
+  --color-border-soft: #eadfd6;
+  --color-note: #f3e6dc;
+  --color-terracotta: #e98e9e;
+  --color-terracotta-deep: #d9788a;
+  --font-serif: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-script: var(--font-hand), cursive;
+  --shadow-photo: 0 25px 50px -20px rgb(46 46 46 / 0.22);
+  --shadow-soft: 0 10px 30px -16px rgb(46 46 46 / 0.12);
+  --radius-polaroid: 35px;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+@layer base {
+  body {
+    @apply bg-[#FFF8F4] font-sans text-[#2E2E2E];
+    background-image:
+      radial-gradient(rgb(46 46 46 / 0.03) 0.6px, transparent 0.6px),
+      linear-gradient(180deg, #fffaf7, #fff8f4 55%, #fff5f0);
+    background-size:
+      2.5px 2.5px,
+      100% 100%;
+  }
 
-body {
-  background: var(--canvas);
-  color: var(--ink);
-  font-family: var(--font-dm-sans), system-ui, sans-serif;
-}
+  ::selection {
+    background: color-mix(in srgb, var(--color-pink) 35%, transparent);
+    color: var(--color-ink);
+  }
 
-::selection {
-  background: color-mix(in srgb, var(--terracotta) 35%, transparent);
-  color: var(--ink);
-}
-
-/* Organic ambient wash behind sections */
-.ambient-wash {
-  background:
-    radial-gradient(
-      ellipse 70% 45% at 8% 5%,
-      color-mix(in srgb, var(--gold-soft) 50%, transparent),
-      transparent 55%
-    ),
-    radial-gradient(
-      ellipse 55% 40% at 92% 15%,
-      color-mix(in srgb, var(--terracotta) 16%, transparent),
-      transparent 50%
-    ),
-    radial-gradient(
-      ellipse 40% 35% at 70% 90%,
-      color-mix(in srgb, var(--wine) 10%, transparent),
-      transparent 45%
-    ),
-    var(--canvas);
-}
-
-.hero-overlay {
-  background:
-    linear-gradient(
-      105deg,
-      rgb(42 24 16 / 0.78) 0%,
-      rgb(74 31 42 / 0.55) 45%,
-      rgb(42 24 16 / 0.35) 100%
-    );
-}
-
-/* Soft vignette for the staged mini-canvas hero (keeps text readable) */
-.hero-overlay-soft {
-  background:
-    linear-gradient(
-      100deg,
-      rgb(250 246 240 / 0.92) 0%,
-      rgb(250 246 240 / 0.72) 38%,
-      rgb(250 246 240 / 0.15) 68%,
-      transparent 100%
-    ),
-    linear-gradient(
-      to top,
-      rgb(26 15 10 / 0.45) 0%,
-      transparent 32%
-    );
-  pointer-events: none;
-}
-
-.hero-window-shade {
-  background: repeating-linear-gradient(
-    105deg,
-    transparent 0,
-    transparent 48px,
-    rgb(42 24 16 / 0.035) 48px,
-    rgb(42 24 16 / 0.035) 72px
-  );
-  pointer-events: none;
-}
-
-/* Mini tabletop easel + canvas — staged like the reference photo */
-.mini-easel {
-  position: relative;
-  width: min(220px, 42vw);
-  height: min(320px, 58vw);
-  filter: drop-shadow(0 22px 40px rgb(42 24 16 / 0.35));
-}
-
-.mini-easel__canvas {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  top: 0;
-  width: 78%;
-  height: 68%;
-  transform: translateX(-50%);
-  border: 3px solid #f7f2ea;
-  border-radius: 2px;
-  background: #f7f2ea;
-  box-shadow:
-    inset 0 0 0 1px rgb(42 24 16 / 0.08),
-    0 4px 16px rgb(42 24 16 / 0.18);
-  overflow: hidden;
-}
-
-.mini-easel__shelf {
-  position: absolute;
-  z-index: 3;
-  left: 50%;
-  top: 66%;
-  width: 88%;
-  height: 10px;
-  transform: translateX(-50%);
-  border-radius: 2px;
-  background: linear-gradient(180deg, #c4a07a, #8b6346 55%, #6b4a32);
-  box-shadow: 0 3px 8px rgb(42 24 16 / 0.25);
-}
-
-.mini-easel__leg {
-  position: absolute;
-  background: linear-gradient(90deg, #a07850, #7a5638 40%, #5c3d2e);
-  border-radius: 2px;
-}
-
-.mini-easel__leg--back {
-  left: 50%;
-  top: 8%;
-  width: 8px;
-  height: 88%;
-  transform: translateX(-50%) rotate(8deg);
-  transform-origin: top center;
-  opacity: 0.85;
-  z-index: 1;
-}
-
-.mini-easel__leg--left {
-  left: 18%;
-  top: 62%;
-  width: 9px;
-  height: 38%;
-  transform: rotate(14deg);
-  z-index: 1;
-}
-
-.mini-easel__leg--right {
-  right: 18%;
-  top: 62%;
-  width: 9px;
-  height: 38%;
-  transform: rotate(-14deg);
-  z-index: 1;
-}
-
-@media (min-width: 1024px) {
-  .mini-easel {
-    width: 280px;
-    height: 400px;
+  input:focus-visible,
+  select:focus-visible,
+  button:focus-visible,
+  textarea:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--color-pink);
+    outline-offset: 2px;
   }
 }
 
-/* Soft acrylic color wash over hero imagery */
-.paint-wash {
-  background:
-    radial-gradient(
-      circle at 85% 20%,
-      rgb(196 92 62 / 0.28),
-      transparent 42%
-    ),
-    radial-gradient(
-      circle at 12% 75%,
-      rgb(196 163 90 / 0.22),
-      transparent 38%
-    ),
-    radial-gradient(
-      circle at 70% 85%,
-      rgb(139 58 74 / 0.2),
-      transparent 40%
-    );
-  mix-blend-mode: soft-light;
-  pointer-events: none;
-}
-
-/* Organic acrylic “blobs” for tote-studio panels */
-.paint-blob {
-  position: absolute;
-  border-radius: 60% 40% 55% 45% / 45% 55% 40% 60%;
-  filter: blur(2px);
-  opacity: 0.35;
-  pointer-events: none;
-}
-
-.paint-blob--a {
-  width: 9rem;
-  height: 7rem;
-  top: -1.5rem;
-  right: -1.5rem;
-  background: var(--terracotta);
-  animation: blob-drift 12s ease-in-out infinite alternate;
-}
-
-.paint-blob--b {
-  width: 6.5rem;
-  height: 5.5rem;
-  bottom: 1rem;
-  left: -1.25rem;
-  background: var(--gold);
-  opacity: 0.28;
-  animation: blob-drift 14s ease-in-out infinite alternate-reverse;
-}
-
-@keyframes blob-drift {
-  from {
-    transform: translate(0, 0) rotate(0deg);
+@layer utilities {
+  .paper-grain {
+    background-image:
+      radial-gradient(rgb(46 46 46 / 0.035) 0.6px, transparent 0.6px),
+      linear-gradient(180deg, #fffaf7, #fff8f4 50%, #fff5f0);
+    background-size:
+      2.5px 2.5px,
+      100% 100%;
   }
-  to {
-    transform: translate(8px, -10px) rotate(8deg);
+
+  .warm-photo {
+    filter: sepia(0.14) saturate(0.9) contrast(0.96) brightness(1.02);
   }
 }
 
-/* Subtle cotton-canvas grain on page background */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-  opacity: 0.04;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-.section-rule {
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--border-warm),
-    transparent
-  );
-}
-
-input:focus-visible,
-select:focus-visible,
-button:focus-visible,
-textarea:focus-visible,
-a:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
+/* Soften default cursor when custom cursor is active on fine pointers */
+@media (pointer: fine) {
+  .has-custom-cursor a,
+  .has-custom-cursor button,
+  .has-custom-cursor .cursor-brush,
+  .has-custom-cursor .cursor-palette,
+  .has-custom-cursor img {
+    cursor: none;
+  }
 }

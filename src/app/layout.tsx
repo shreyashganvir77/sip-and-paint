@@ -1,27 +1,36 @@
 import type { Metadata } from "next";
-import { DM_Sans, Playfair_Display } from "next/font/google";
+import { Cormorant_Garamond, Poppins, Caveat } from "next/font/google";
+import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+const display = Cormorant_Garamond({
+  variable: "--font-display",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
   display: "swap",
 });
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+const body = Poppins({
+  variable: "--font-body",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
+
+const hand = Caveat({
+  variable: "--font-hand",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Mitt Workshop · Sip & Paint · Acrylic Canvas",
+  title: "Mitts Paint Party · Nagpur's coziest paint experience",
   description:
-    "Sip and paint with acrylics on stretched canvas — guided evenings with wine, grazing boards, and warm company.",
+    "Paint. Sip. Make memories. Cozy acrylic nights in Nagpur with coffee, canvas, and beautiful people.",
   openGraph: {
-    title: "Mitt Workshop · Sip & Paint · Acrylic Canvas",
-    description:
-      "Guided acrylic canvas nights with wine and grazing boards.",
+    title: "Mitts Paint Party",
+    description: "Nagpur's coziest paint experience — create, sip, repeat.",
     type: "website",
   },
 };
@@ -34,10 +43,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${dmSans.variable} h-full antialiased`}
+      className={`${display.variable} ${body.variable} ${hand.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans text-ink">
-        {children}
+      <body className="flex min-h-full flex-col">
+        <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
   );

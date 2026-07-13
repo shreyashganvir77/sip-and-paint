@@ -17,7 +17,7 @@ export const registrationSchema = z.object({
     .min(1, "At least 1 guest")
     .max(6, "Maximum 6 guests per booking"),
   drinkPreference: z.enum(
-    ["red-wine", "white-wine", "mocktail", "sparkling"],
+    ["coffee", "mocktail", "sparkling", "tea"],
     { message: "Select a drink preference" },
   ),
   dietaryPreference: z.enum(
