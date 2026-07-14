@@ -80,7 +80,14 @@ export default function WorkshopPass() {
                 </div>
                 <div className="flex items-center gap-4">
                   <MapPin size={22} className="text-[#E98E9E]" aria-hidden />
-                  <span>{FEATURED_EVENT.venue}</span>
+                  <a
+                    href={FEATURED_EVENT.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline-offset-2 transition hover:text-[#E98E9E] hover:underline"
+                  >
+                    {FEATURED_EVENT.venue}
+                  </a>
                 </div>
               </div>
 

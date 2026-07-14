@@ -4,11 +4,14 @@ export const BRAND = {
   subtitle: "PAINT PARTY",
   tagline: "Paint. Sip. Make Memories.",
   whatsapp: "https://wa.me/919999999999",
-  instagram: "@mittspaintparty",
+  instagram: "@byy_mitt",
+  instagramUrl: "https://www.instagram.com/byy_mitt?igsh=dnM4aGRkc3Qxd2k3",
   email: "hello@mittspaintparty.com",
   phone: "+91 99999 99999",
   city: "Nagpur",
-  bookingForm: "https://forms.gle/xxxxxxxx",
+  siteUrl: "https://mitt-paint-party.vercel.app/",
+  bookingForm:
+    "https://docs.google.com/forms/d/e/1FAIpQLScWMBE3_Vi2auiqHKNd8uwwJnfN20TOquQECLchN4a9sey3lg/viewform",
 } as const;
 
 export const FEATURED_EVENT = {
@@ -16,8 +19,9 @@ export const FEATURED_EVENT = {
   title: "Paint Party",
   date: "8 August 2026",
   time: "4:00 PM – 6:00 PM",
-  venue: "Nagpur (Venue announced after booking)",
-  address: "Studio details shared after booking",
+  venue: "Love November — Speciality Coffee & Artisanal Pizzas",
+  address: "Love November — Speciality Coffee & Artisanal Pizzas",
+  mapsUrl: "https://maps.app.goo.gl/MsRJhZixjCvC7SNq6?g_st=ic",
   pricePerGuest: 1499,
   currency: "INR",
   capacity: 12,
@@ -104,7 +108,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: "Where is the studio?",
-    a: "We’re in Nagpur. Exact address and directions go out after you reserve your seat.",
+    a: "Love November — Speciality Coffee & Artisanal Pizzas.",
   },
   {
     q: "What should I wear?",

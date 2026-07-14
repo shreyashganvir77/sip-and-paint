@@ -140,9 +140,7 @@ export default function Included() {
           transition={{ delay: 0.05 }}
           className="mt-5 max-w-3xl font-serif text-5xl leading-[1.05] text-[#2E2E2E] lg:text-6xl"
         >
-          Everything you need,
-          <br />
-          nothing you don&apos;t.
+          Everything you need
         </motion.h2>
 
         <ul className="mt-16 grid gap-8 md:grid-cols-2 md:gap-10 lg:mt-20 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-14">

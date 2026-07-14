@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus, Minus } from "lucide-react";
+import { FEATURED_EVENT } from "@/lib/constants";
 
 const faqs = [
   {
@@ -18,8 +19,9 @@ const faqs = [
     a: "Canvas, paints, café voucher, return gift, games and a Polaroid.",
   },
   {
-    q: "Is the venue in Nagpur?",
-    a: "Yes. The exact venue is shared after booking.",
+    q: "Where is the venue?",
+    a: FEATURED_EVENT.venue,
+    href: FEATURED_EVENT.mapsUrl,
   },
 ] as const;
 
@@ -80,7 +82,20 @@ export default function FAQ() {
                       transition={{ duration: 0.28 }}
                       className="overflow-hidden"
                     >
-                      <p className="mt-5 leading-8 text-[#6A615D]">{faq.a}</p>
+                      <p className="mt-5 leading-8 text-[#6A615D]">
+                        {"href" in faq && faq.href ? (
+                          <a
+                            href={faq.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[#E98E9E] underline-offset-2 transition hover:underline"
+                          >
+                            {faq.a}
+                          </a>
+                        ) : (
+                          faq.a
+                        )}
+                      </p>
                     </motion.div>
                   )}
                 </AnimatePresence>

@@ -11,7 +11,7 @@ export default function Footer() {
 
         <div className="flex flex-wrap items-center justify-center gap-8 text-sm text-white/80">
           <a
-            href={`https://instagram.com/${BRAND.instagram.replace("@", "")}`}
+            href={BRAND.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="transition hover:text-white"

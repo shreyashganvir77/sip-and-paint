@@ -49,7 +49,7 @@ export default function ThankYouPage() {
     const data = {
       title: BRAND.name,
       text: "Come paint with me at Mitts Paint Party!",
-      url: window.location.origin,
+      url: BRAND.siteUrl,
     };
     if (navigator.share) {
       try {
@@ -90,7 +90,7 @@ export default function ThankYouPage() {
           Add to Calendar
         </a>
         <a
-          href={`https://instagram.com/${BRAND.instagram.replace("@", "")}`}
+          href={BRAND.instagramUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 rounded-full bg-[#FFF8F4] px-6 py-3.5 text-sm font-medium text-[#E98E9E] shadow-soft transition hover:scale-[1.03] hover:bg-[#E98E9E] hover:text-white"
