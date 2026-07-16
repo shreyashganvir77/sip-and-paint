@@ -123,7 +123,7 @@ export default function WorkshopPass() {
                 </h3>
 
                 <p className="mt-5 leading-8 text-white/90">
-                  Every ticket includes: Art materials, ₹100 café voucher,
+                  Every ticket includes: Art materials, refreshing drink,
                   return gift, fun games, and a printed Polaroid.
                 </p>
               </div>

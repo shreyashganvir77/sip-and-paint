@@ -48,7 +48,7 @@ const items: Item[] = [
   },
   {
     icon: Coffee,
-    title: "₹100 Café Voucher",
+    title: "Refreshing Drink",
     text: "Sip your favourite drink while you paint.",
     rotate: "rotate-2",
     bg: "bg-[#FFFDF7]",

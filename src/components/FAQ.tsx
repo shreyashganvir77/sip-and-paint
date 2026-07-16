@@ -16,7 +16,7 @@ const faqs = [
   },
   {
     q: "What's included?",
-    a: "Canvas, paints, café voucher, return gift, games and a Polaroid.",
+    a: "Canvas, paints, a refreshing drink, return gift, games and a Polaroid.",
   },
   {
     q: "Where is the venue?",

@@ -24,9 +24,9 @@ export const FEATURED_EVENT = {
   mapsUrl: "https://maps.app.goo.gl/MsRJhZixjCvC7SNq6?g_st=ic",
   pricePerGuest: 1499,
   currency: "INR",
-  capacity: 12,
-  spotsLeft: 12,
-  announcement: "Upcoming workshop · 8 August · Only 12 seats",
+  capacity: 15,
+  spotsLeft: 15,
+  announcement: "Upcoming workshop · 8 August · Only 15 seats",
   included: [
     {
       label: "Art Materials",
@@ -34,8 +34,8 @@ export const FEATURED_EVENT = {
       icon: "canvas" as const,
     },
     {
-      label: "Cafe Treat",
-      description: "Coffee or a little sip while you paint",
+      label: "Refreshing Drink",
+      description: "A refreshing drink while you paint",
       icon: "cafe" as const,
     },
     {
@@ -100,7 +100,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: "What’s included in the pass?",
-    a: "Canvas, paints, brushes, a cafe treat, a polaroid memory, and a little return gift.",
+    a: "Canvas, paints, brushes, a refreshing drink, a polaroid memory, and a little return gift.",
   },
   {
     q: "Can I come alone?",
