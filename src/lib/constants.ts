@@ -14,6 +14,7 @@ export const BRAND = {
     "https://docs.google.com/forms/d/e/1FAIpQLScWMBE3_Vi2auiqHKNd8uwwJnfN20TOquQECLchN4a9sey3lg/viewform",
 } as const;
 
+
 export const FEATURED_EVENT = {
   id: "paint-party-aug-2026",
   title: "Paint Party",
