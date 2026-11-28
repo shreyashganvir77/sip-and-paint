@@ -3,7 +3,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { BRAND } from "@/lib/constants";
 import { btnPrimary } from "@/lib/motion";
 import { useReserve } from "@/components/ReserveProvider";
 
@@ -12,9 +11,8 @@ export default function AlmostThereModal() {
   const router = useRouter();
 
   function continueToForm() {
-    window.open(BRAND.bookingForm, "_blank", "noopener,noreferrer");
     closeReserve();
-    router.push("/thank-you");
+    router.push("/book");
   }
 
   return (

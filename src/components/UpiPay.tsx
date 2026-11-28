@@ -91,14 +91,9 @@ export default function UpiPay() {
   const isMobile = platform === "android" || platform === "ios";
 
   return (
-    <section className="w-full max-w-md rounded-[32px] bg-[#FFF8F4] p-7 text-center shadow-soft sm:p-9">
-      <p className="font-script text-2xl text-[#E98E9E]">Final step</p>
-      <h2 className="mt-2 font-serif text-2xl text-[#2E2E2E]">
-        Pay {amount} to confirm your seat
-      </h2>
-
+    <div className="text-center">
       {isMobile && (
-        <div className="mt-6 flex flex-col gap-3">
+        <div className="flex flex-col gap-3">
           {platform === "android" && (
             <a
               href={androidIntent()}
@@ -157,9 +152,9 @@ export default function UpiPay() {
       </div>
 
       <p className="mt-4 text-xs leading-5 text-[#A0897E]">
-        Amount: {amount} · Note: “{PAYMENT.note}”. After paying, add the
-        transaction ID in the booking form so we can match your seat.
+        Amount: {amount} · Paying to {PAYMENT.payeeName}. After paying, take a
+        screenshot of the success screen and add it below.
       </p>
-    </section>
+    </div>
   );
 }

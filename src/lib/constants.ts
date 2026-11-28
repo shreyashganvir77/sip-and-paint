@@ -10,8 +10,6 @@ export const BRAND = {
   phone: "+91 99999 99999",
   city: "Nagpur",
   siteUrl: "https://mitt-paint-party.vercel.app/",
-  bookingForm:
-    "https://docs.google.com/forms/d/e/1FAIpQLSdYtkYbD6cxrWVdnS_P4qoIqJgKXbJQGJwY18Wh2sfs0oA1NA/viewform",
 } as const;
 
 

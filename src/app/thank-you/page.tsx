@@ -10,7 +10,6 @@ import {
   PaintBrushDoodle,
   SparkleDoodle,
 } from "@/components/Doodles";
-import UpiPay from "@/components/UpiPay";
 
 function calendarUrl() {
   const title = encodeURIComponent(`${FEATURED_EVENT.title} · ${BRAND.name}`);
@@ -76,13 +75,11 @@ export default function ThankYouPage() {
         the Mitts family
       </h1>
       <p className="mt-6 max-w-md text-lg leading-8 text-[#6A615D]">
-        Coffee, flowers, and a palette are waiting. Fill in the form, complete
-        the payment below, and your seat is confirmed.
+        We&apos;ve got your booking. We&apos;ll verify your payment and confirm
+        your seat on WhatsApp shortly. Coffee, flowers, and a palette are
+        waiting.
       </p>
 
-      <div className="relative z-10 mt-10 flex w-full justify-center">
-        <UpiPay />
-      </div>
 
       <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
         <a
