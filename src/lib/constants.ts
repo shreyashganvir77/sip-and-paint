@@ -11,7 +11,7 @@ export const BRAND = {
   city: "Nagpur",
   siteUrl: "https://mitt-paint-party.vercel.app/",
   bookingForm:
-    "https://docs.google.com/forms/d/e/1FAIpQLScWMBE3_Vi2auiqHKNd8uwwJnfN20TOquQECLchN4a9sey3lg/viewform",
+    "https://docs.google.com/forms/d/e/1FAIpQLSdYtkYbD6cxrWVdnS_P4qoIqJgKXbJQGJwY18Wh2sfs0oA1NA/viewform",
 } as const;
 
 
