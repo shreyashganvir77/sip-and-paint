@@ -21,7 +21,7 @@ export const FEATURED_EVENT = {
   venue: "Love November — Speciality Coffee & Artisanal Pizzas",
   address: "Love November — Speciality Coffee & Artisanal Pizzas",
   mapsUrl: "https://maps.app.goo.gl/MsRJhZixjCvC7SNq6?g_st=ic",
-  pricePerGuest: 1499,
+  pricePerGuest: 499,
   currency: "INR",
   capacity: 15,
   spotsLeft: 15,
