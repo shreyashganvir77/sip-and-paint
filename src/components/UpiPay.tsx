@@ -85,9 +85,14 @@ export default function UpiPay() {
   );
   const [copied, setCopied] = useState(false);
 
+  // Personal accounts: guests pay "to mobile number" (no new-payee setup
+  // like "Pay to UPI ID" needs). Merchant accounts: show the UPI ID.
+  const payTo = PAYMENT.directLinks ? PAYMENT.upiId : PAYMENT.upiNumber;
+  const payToLabel = PAYMENT.directLinks ? "UPI ID" : "UPI mobile number";
+
   async function copyId() {
     try {
-      await navigator.clipboard.writeText(PAYMENT.upiId);
+      await navigator.clipboard.writeText(payTo);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -137,12 +142,12 @@ export default function UpiPay() {
           <ol className="space-y-1.5 text-left text-sm leading-6 text-[#6A615D]">
             <li>
               <b className="text-[#2E2E2E]">1.</b> Tap your UPI app below. We&apos;ll
-              copy our UPI ID for you.
+              copy our number ({payTo}) for you.
             </li>
             <li>
               <b className="text-[#2E2E2E]">2.</b> In the app, choose{" "}
-              <b className="text-[#2E2E2E]">Pay to UPI ID</b>, paste it, and pay{" "}
-              {amount}.
+              <b className="text-[#2E2E2E]">To Mobile Number</b> (or Pay phone
+              number), paste the number, and pay {amount}.
             </li>
             <li>
               <b className="text-[#2E2E2E]">3.</b> Screenshot the success screen
@@ -189,8 +194,8 @@ export default function UpiPay() {
 
       <div className="mt-6 flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3 text-left">
         <div className="min-w-0">
-          <p className="text-xs text-[#A0897E]">UPI ID</p>
-          <p className="truncate font-medium text-[#2E2E2E]">{PAYMENT.upiId}</p>
+          <p className="text-xs text-[#A0897E]">{payToLabel}</p>
+          <p className="truncate font-medium text-[#2E2E2E]">{payTo}</p>
         </div>
         <button
           type="button"
