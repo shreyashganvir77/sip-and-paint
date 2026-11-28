@@ -57,6 +57,18 @@ export const FEATURED_EVENT = {
   ],
 } as const;
 
+/**
+ * UPI payment details.
+ * Use a *merchant / business* UPI ID (PhonePe Business, Paytm for Business,
+ * GPay for Business, BharatPe — all free). Personal UPI IDs are often blocked
+ * by payment apps when opened from a website link with a pre-filled amount.
+ */
+export const PAYMENT = {
+  upiId: "9834220713@axl",
+  payeeName: "Mitali Ghatol",
+  note: "Paint Party 5 Dec",
+} as const;
+
 export const HERO_IMAGE = {
   src: "/hero/hero-cozy.png",
   alt: "Amateur sunset canvas on an easel with iced coffee, paints, candle, and cozy cafe vibes",
