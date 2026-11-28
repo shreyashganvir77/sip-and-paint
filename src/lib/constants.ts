@@ -65,6 +65,14 @@ export const PAYMENT = {
   upiId: "9834220713@axl",
   payeeName: "Mitali Ghatol",
   note: "Paint Party 5 Dec",
+  /**
+   * true  → one-tap buttons open the UPI app with amount pre-filled.
+   *         Only works with a business/merchant UPI ID.
+   * false → buttons copy the UPI ID and open the app; guest pastes the ID and
+   *         enters the amount. Needed for personal UPI IDs, which PhonePe/GPay
+   *         decline ("declined for security reasons") when opened from a site.
+   */
+  directLinks: false as boolean,
 } as const;
 
 export const HERO_IMAGE = {

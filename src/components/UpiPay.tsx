@@ -32,16 +32,19 @@ const APPS = [
   {
     name: "Google Pay",
     ios: `gpay://upi/pay?${upiQuery()}`,
+    iosOpen: "gpay://",
     androidPackage: "com.google.android.apps.nbu.paisa.user",
   },
   {
     name: "PhonePe",
     ios: `phonepe://pay?${upiQuery()}`,
+    iosOpen: "phonepe://",
     androidPackage: "com.phonepe.app",
   },
   {
     name: "Paytm",
     ios: `paytmmp://pay?${upiQuery()}`,
+    iosOpen: "paytmmp://",
     androidPackage: "net.one97.paytm",
   },
 ] as const;
@@ -49,6 +52,11 @@ const APPS = [
 function androidIntent(pkg?: string) {
   const target = pkg ? `package=${pkg};` : "";
   return `intent://pay?${upiQuery()}#Intent;scheme=upi;${target}end`;
+}
+
+/** Just launch the app (no payment details) — used for personal UPI IDs. */
+function androidLaunch(pkg: string) {
+  return `intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=${pkg};end`;
 }
 
 const noopSubscribe = () => () => {};
@@ -92,7 +100,7 @@ export default function UpiPay() {
 
   return (
     <div className="text-center">
-      {isMobile && (
+      {isMobile && PAYMENT.directLinks && (
         <div className="flex flex-col gap-3">
           {platform === "android" && (
             <a
@@ -115,6 +123,49 @@ export default function UpiPay() {
               >
                 {app.name}
               </a>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {isMobile && !PAYMENT.directLinks && (
+        <div className="flex flex-col gap-4">
+          <div className="rounded-2xl bg-white px-4 py-4">
+            <p className="text-xs text-[#A0897E]">Amount to pay</p>
+            <p className="font-serif text-4xl text-[#2E2E2E]">{amount}</p>
+          </div>
+          <ol className="space-y-1.5 text-left text-sm leading-6 text-[#6A615D]">
+            <li>
+              <b className="text-[#2E2E2E]">1.</b> Tap your UPI app below. We&apos;ll
+              copy our UPI ID for you.
+            </li>
+            <li>
+              <b className="text-[#2E2E2E]">2.</b> In the app, choose{" "}
+              <b className="text-[#2E2E2E]">Pay to UPI ID</b>, paste it, and pay{" "}
+              {amount}.
+            </li>
+            <li>
+              <b className="text-[#2E2E2E]">3.</b> Screenshot the success screen
+              and come back here.
+            </li>
+          </ol>
+          <div className="flex flex-wrap justify-center gap-2">
+            {APPS.map((app) => (
+              <button
+                key={app.name}
+                type="button"
+                onClick={() => {
+                  void copyId();
+                  window.location.href =
+                    platform === "android"
+                      ? androidLaunch(app.androidPackage)
+                      : app.iosOpen;
+                }}
+                className={chip}
+              >
+                <Copy size={14} aria-hidden />
+                {app.name}
+              </button>
             ))}
           </div>
         </div>
