@@ -16,10 +16,10 @@ export const BRAND = {
 
 
 export const FEATURED_EVENT = {
-  id: "paint-party-aug-2026",
+  id: "paint-party-dec-2026",
   title: "Paint Party",
-  date: "8 August 2026",
-  time: "4:00 PM – 6:00 PM",
+  date: "5 December 2026",
+  time: "3:00 PM – 6:00 PM",
   venue: "Love November — Speciality Coffee & Artisanal Pizzas",
   address: "Love November — Speciality Coffee & Artisanal Pizzas",
   mapsUrl: "https://maps.app.goo.gl/MsRJhZixjCvC7SNq6?g_st=ic",
@@ -27,7 +27,7 @@ export const FEATURED_EVENT = {
   currency: "INR",
   capacity: 15,
   spotsLeft: 15,
-  announcement: "Upcoming workshop · 8 August · Only 15 seats",
+  announcement: "Upcoming workshop · 5 December · Only 15 seats",
   included: [
     {
       label: "Art Materials",

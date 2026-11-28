@@ -17,8 +17,8 @@ function calendarUrl() {
     "Paint, sip, and make memories with Mitts Paint Party.",
   );
   const location = encodeURIComponent(FEATURED_EVENT.venue);
-  // 8 August 2026 16:00–18:00 IST ≈ 10:30–12:30 UTC
-  const dates = "20260808T103000Z/20260808T123000Z";
+  // 5 December 2026 15:00–18:00 IST = 09:30–12:30 UTC
+  const dates = "20261205T093000Z/20261205T123000Z";
   return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}&location=${location}`;
 }
 
