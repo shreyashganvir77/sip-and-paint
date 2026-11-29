@@ -77,18 +77,70 @@ export const PAYMENT = {
   directLinks: false as boolean,
 } as const;
 
-export const HERO_IMAGE = {
-  src: "/hero/hero-cozy.png",
-  alt: "Amateur sunset canvas on an easel with iced coffee, paints, candle, and cozy cafe vibes",
+/** Hero: real looping clip from the 8 Aug 2026 workshop. */
+export const HERO_VIDEO = {
+  src: "/workshop/hero-reel.mp4",
+  poster: "/workshop/hero-reel.jpg",
+  label: "A peek into a Mitts Paint Party workshop: guests painting and showing off their canvases",
 } as const;
 
+/** Real guests from the 8 Aug 2026 workshop. */
 export const HERO_AVATARS = [
-  { src: "/gallery/guest-1.png" },
-  { src: "/gallery/guest-2.png" },
-  { src: "/gallery/guest-5.png" },
+  { src: "/workshop/avatar-1.jpg" },
+  { src: "/workshop/avatar-2.jpg" },
+  { src: "/workshop/avatar-3.jpg" },
 ] as const;
 
-export const WORKSHOP_POLAROID = "/gallery/workshop-polaroid.png";
+/** Real photos from the 8 Aug 2026 workshop, shown as a 2×2 collage. */
+export const ABOUT_COLLAGE = [
+  {
+    src: "/workshop/friends-canvases.jpg",
+    alt: "Three friends smiling and holding up their finished canvases",
+    position: "50% 70%",
+  },
+  {
+    src: "/workshop/painting-glasses.jpg",
+    alt: "A guest in glasses painting her canvas yellow",
+    position: "55% 50%",
+  },
+  {
+    src: "/workshop/painting-polo.jpg",
+    alt: "A guest in a white polo painting a blue landscape",
+    position: "50% 45%",
+  },
+  {
+    src: "/workshop/guests-laughing.jpg",
+    alt: "Two guests laughing while painting at Love November",
+    position: "60% 60%",
+  },
+] as const;
+
+export const LAST_WORKSHOP = {
+  date: "8 August 2026",
+  venue: "Love November, Nagpur",
+  clips: [
+    {
+      src: "/workshop/guiding.mp4",
+      poster: "/workshop/guiding.jpg",
+      caption: "Step-by-step, together",
+    },
+    {
+      src: "/workshop/painting-closeup.mp4",
+      poster: "/workshop/painting-closeup.jpg",
+      caption: "Lost in the first strokes",
+    },
+    {
+      src: "/workshop/setup-tables.mp4",
+      poster: "/workshop/setup-tables.jpg",
+      caption: "Easels, roses & paints set out",
+    },
+    {
+      src: "/workshop/setup-reserved.mp4",
+      poster: "/workshop/setup-reserved.jpg",
+      caption: "Your seat, reserved",
+    },
+  ],
+} as const;
 
 export const TESTIMONIALS = [
   {

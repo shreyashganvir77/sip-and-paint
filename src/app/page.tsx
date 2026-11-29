@@ -6,6 +6,7 @@ import Included from "@/components/Included";
 import WorkshopPass from "@/components/WorkshopPass";
 import About from "@/components/About";
 import Testimonials from "@/components/Testimonials";
+import LastWorkshop from "@/components/LastWorkshop";
 import FAQ from "@/components/FAQ";
 import Booking from "@/components/Booking";
 import Footer from "@/components/Footer";
@@ -34,6 +35,8 @@ export default function Home() {
         <WorkshopPass />
         <PaintDivider />
         <About />
+        <PaintDivider />
+        <LastWorkshop />
         <PaintDivider />
         <Testimonials />
         <PaintDivider />

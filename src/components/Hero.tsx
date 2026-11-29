@@ -9,7 +9,8 @@ import {
 } from "framer-motion";
 import type { MouseEvent } from "react";
 import { Star } from "lucide-react";
-import { HERO_IMAGE, HERO_AVATARS } from "@/lib/constants";
+import { HERO_VIDEO, HERO_AVATARS } from "@/lib/constants";
+import LoopVideo from "@/components/LoopVideo";
 import { scrollToId } from "@/lib/utils";
 import { fadeUpImmediate } from "@/lib/motion";
 import ReserveButton from "@/components/ReserveButton";
@@ -180,14 +181,12 @@ export default function Hero() {
             style={{ x: imgX, y: imgY }}
             className="relative aspect-[4/5] overflow-hidden rounded-[36px] bg-[#FFF8F4] shadow-[0_25px_50px_-20px_rgb(46_46_46/0.35)]"
           >
-            <Image
-              src={HERO_IMAGE.src}
-              alt={HERO_IMAGE.alt}
-              fill
-              priority
-              sizes="(max-width: 1024px) 90vw, 520px"
-              data-cursor="palette"
-              className="cursor-palette object-contain object-center p-2 sm:p-3"
+            <LoopVideo
+              src={HERO_VIDEO.src}
+              poster={HERO_VIDEO.poster}
+              label={HERO_VIDEO.label}
+              eager
+              className="absolute inset-0 size-full object-cover"
             />
           </motion.div>
         </motion.div>

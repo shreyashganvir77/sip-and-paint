@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Palette, Heart, Sparkles } from "lucide-react";
 import Tape from "@/components/Tape";
+import { ABOUT_COLLAGE } from "@/lib/constants";
 import {
   FlowerDoodle,
   HeartDoodle,
@@ -61,14 +62,20 @@ export default function About() {
             <Tape side="tl" className="left-8 h-[1.5rem] w-[5.5rem] -rotate-12 bg-[#f0c4b8]/90" />
             <Tape side="tr" className="right-10 h-[1.35rem] w-[4.8rem] rotate-8 bg-[#e8d9c4]/95" />
 
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[32px]">
-              <Image
-                src="/about/about.png"
-                alt="Guests painting together at a Mitts workshop"
-                fill
-                sizes="(max-width: 1024px) 90vw, 480px"
-                className="object-cover sepia-[0.15] saturate-[0.9] brightness-[1.02]"
-              />
+            <div className="grid aspect-[4/5] grid-cols-2 grid-rows-2 gap-2 overflow-hidden rounded-[32px]">
+              {/* Outer container's radius rounds the collage's outside corners. */}
+              {ABOUT_COLLAGE.map((photo) => (
+                <div key={photo.src} className="relative overflow-hidden rounded-[14px]">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(max-width: 1024px) 45vw, 240px"
+                    className="object-cover"
+                    style={{ objectPosition: photo.position }}
+                  />
+                </div>
+              ))}
             </div>
           </div>
 
